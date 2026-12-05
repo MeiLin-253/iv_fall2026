@@ -26,7 +26,7 @@ const eraStories={
     const colors = d3.scaleOrdinal(genres, ['#ecff3b','#ff795e','#f2b764','#81adff','#a385ec','#5dc8c2','#efce66','#dd8daa','#afbdd1']);
     const state = createState();
     d3.select('#legend').selectAll('button').data(genres).join('button').attr('type','button').attr('class','legend-button').style('--color',d=>colors(d)).text(d=>d).on('click',(event,d)=>{state.timelineGenre=state.timelineGenre===d?null:d;render();});
-    d3.select('#reset-timeline').on('click',()=>{state.yearRange=null;state.timelineGenre=null;state.timelineFocus=false;state.decade=1980;state.genre=null;state.artist=null;render();});
+    d3.select('#reset-timeline').on('click',()=>{state.yearRange=null;state.timelineGenre=null;state.timelineFocus=false;state.hoverDecade=null;state.decade=1980;state.genre=null;state.artist=null;render();});
     const tooltip=d3.select('#tooltip');
     function show(event, content){tooltip.style('display','block').style('left',`${Math.min(event.clientX+12,innerWidth-260)}px`).style('top',`${event.clientY+12}px`).text(content);}
     function hide(){tooltip.style('display','none');}
@@ -40,7 +40,7 @@ const eraStories={
       d3.select('#timeline-range').text(range ? `${rangeLabel}${range[0]===1958&&range[1]===1959?' · partial period':''}` : rangeLabel);
       const story=range?eraStories[state.decade]:null;
       d3.select('#era-heading').text(story?.heading||'EXPLORE AN ERA');
-      d3.select('#era-copy').text(story?.copy||'Drag across the chart to highlight an era and read its story.');
+      d3.select('#era-copy').text(story?.copy||'Hover over a decade to preview it, then click to keep that decade selected.');
       d3.select('#era-coverage').text(story?.coverage||'');
       const ctx={root,annual,artists,profiles,artistFeatures,genres,colors,state,years,show,hide,fmt,render};
       timeline(ctx);treemap(ctx);profile(ctx);
