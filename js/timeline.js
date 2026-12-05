@@ -46,7 +46,7 @@ export function timeline(ctx) {
     const focus=state.hoverDecade??(state.yearRange?state.decade:null);
     overlay
       .attr('fill',d=>focus===null?'transparent':d.decade===focus?'#ecff3b':'#9aa5b4')
-      .attr('fill-opacity',d=>focus===null?0:d.decade===focus?.13:.48)
+      .attr('fill-opacity',d=>focus===null?0:d.decade===focus?.2:.48)
       .attr('stroke',d=>focus!==null&&d.decade===focus?'#ecff3b':'none')
       .attr('stroke-width',d=>focus!==null&&d.decade===focus?2:0);
     // The partial 2020 tail is outside the decade story and stays muted when a decade is focused.
