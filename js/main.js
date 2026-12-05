@@ -33,14 +33,14 @@ const eraStories={
     const fmt=d3.format(',');
     const years=d3.range(1958,2021).map(year=>{const o={year}; genres.forEach(g=>o[g]=0); annual.filter(r=>r.chart_year===year).forEach(r=>o[r.genre_family]=r.chart_share);return o;});
     function render(){
-      document.querySelector('#layout-description').textContent='Each rectangle is an artist credit. Area shows weekly chart appearances; color indicates genre. Select an artist to view its five audio features below.';
+      document.querySelector('#layout-description').textContent='Each rectangle is an artist credit. Area shows weekly chart appearances; color indicates genre. Select a singer to highlight it and compare its five audio features below.';
       d3.select('#legend').selectAll('.legend-button').attr('aria-pressed',d=>String(state.timelineGenre===d));
       const range=state.yearRange;
       const rangeLabel=range ? (range[0]===range[1]?String(range[0]):`${range[0]}–${range[1]}`) : '1958–2020 · All years';
       d3.select('#timeline-range').text(range ? `${rangeLabel}${range[0]===1958&&range[1]===1959?' · partial period':''}` : rangeLabel);
       const story=range?eraStories[state.decade]:null;
       d3.select('#era-heading').text(story?.heading||'EXPLORE AN ERA');
-      d3.select('#era-copy').text(story?.copy||'Drag across the chart or choose an era above to read its story.');
+      d3.select('#era-copy').text(story?.copy||'Drag across the chart to highlight an era and read its story.');
       d3.select('#era-coverage').text(story?.coverage||'');
       const ctx={root,annual,artists,profiles,artistFeatures,genres,colors,state,years,show,hide,fmt,render};
       timeline(ctx);treemap(ctx);profile(ctx);
