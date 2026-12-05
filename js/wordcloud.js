@@ -22,7 +22,7 @@ if (container && cloud) {
     if (!width || !height || !context) return;
 
     const maxCount = Math.max(...words.map((word) => word.count));
-    const sizeScale = Math.min(1, width / 560);
+    const sizeScale = Math.min(1, width / 500);
     const placed = [];
     let shrink = 1;
 
@@ -31,7 +31,7 @@ if (container && cloud) {
       let failed = false;
 
       for (const word of words) {
-        const size = (13 + 36 * Math.pow(word.count / maxCount, 0.75)) * sizeScale * shrink;
+        const size = (13 + 64 * Math.pow(word.count / maxCount, 0.75)) * sizeScale * shrink;
         context.font = `600 ${size}px Inter, "DM Sans", sans-serif`;
         const measured = context.measureText(word.label);
         const boxWidth = measured.width + 4;
@@ -91,5 +91,6 @@ if (container && cloud) {
   const observer = new ResizeObserver(layout);
   observer.observe(container);
   window.addEventListener("load", layout, { once: true });
+  document.fonts?.ready.then(layout);
   layout();
 }
