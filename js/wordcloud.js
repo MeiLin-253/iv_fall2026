@@ -35,8 +35,8 @@ if (container && cloud) {
         const size = (13 + 64 * Math.pow(word.count / maxCount, 0.75)) * sizeScale * shrink;
         context.font = `600 ${size}px Inter, "DM Sans", sans-serif`;
         const measured = context.measureText(word.label);
-        const boxWidth = measured.width + 4;
-        const boxHeight = size * 1.2;
+        const boxWidth = measured.width + 2;
+        const boxHeight = size * 1.08;
         const visualWidth = word.vertical ? boxHeight : boxWidth;
         const visualHeight = word.vertical ? boxWidth : boxHeight;
         const maxRadius = Math.hypot(width, height) / 2;
@@ -44,7 +44,7 @@ if (container && cloud) {
 
         for (let step = 0; step < 50000; step += 1) {
           const angle = step * 0.17;
-          const radius = 2 * Math.sqrt(step);
+          const radius = 1.55 * Math.sqrt(step);
           if (radius > maxRadius) break;
           const centerX = width / 2 + Math.cos(angle) * radius;
           const centerY = height / 2 + Math.sin(angle) * radius;
@@ -54,8 +54,8 @@ if (container && cloud) {
             top: centerY - visualHeight / 2,
             bottom: centerY + visualHeight / 2
           };
-          if (candidate.left < 4 || candidate.right > width - 4 ||
-              candidate.top < 4 || candidate.bottom > height - 4) continue;
+          if (candidate.left < 2 || candidate.right > width - 2 ||
+              candidate.top < 2 || candidate.bottom > height - 2) continue;
           if (!placed.some((other) => overlaps(candidate, other))) {
             position = candidate;
             break;
@@ -80,7 +80,7 @@ if (container && cloud) {
         word.el.style.background = "transparent";
         word.el.style.whiteSpace = "nowrap";
         word.el.style.fontSize = `${size}px`;
-        word.el.style.lineHeight = "1.2";
+        word.el.style.lineHeight = "1.05";
         word.el.style.transform = word.vertical ? "rotate(-90deg)" : "none";
         word.el.style.transformOrigin = "center center";
         word.el.style.visibility = "visible";
