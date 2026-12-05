@@ -711,3 +711,13 @@ body { background:#0b1322; color:#f4f1e8; }
   #dashboard .era-story { padding:17px; }
   #dashboard #chapter-profile { padding:20px; }
 }
+
+/* Single reset control; brush selection stays on the original full timeline. */
+.timeline-nav{justify-content:flex-end;min-height:48px;border-top:1px solid #ddd;margin-top:28px;padding-top:14px}
+.timeline-reset{display:block;margin:0;border:1px solid #222;border-radius:999px;background:transparent;color:#111;padding:10px 22px;font:600 14px Inter,'DM Sans',system-ui,sans-serif;transition:background .2s ease,color .2s ease}
+.timeline-reset:hover,.timeline-reset:focus-visible{background:#111;color:#fff}
+.brush .overlay{cursor:crosshair}
+.brush .selection{fill:#ecff3b;fill-opacity:.28;stroke:#d6ee27;stroke-width:2}
+.brush .handle{fill:#ecff3b;stroke:#111;stroke-width:1.5}
+.cell.selected{filter:drop-shadow(0 0 7px rgba(236,255,59,.8))}
+@media(max-width:800px){.timeline-nav{justify-content:flex-end}}
