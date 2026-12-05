@@ -627,3 +627,42 @@ body { background:#0b1322; color:#f4f1e8; }
 #dashboard .timeline-reset:hover,
 #dashboard .timeline-reset:focus-visible { background:#ecff3b; color:#11172a; }
 @media(max-width:800px) { #dashboard .timeline-reset { margin-left:4px; } }
+
+/* Interactive legend mirrors the stacked area's genre selection. */
+#dashboard .legend-button {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:0;
+  padding:2px 0;
+  border:0;
+  border-bottom:1px solid transparent;
+  border-radius:0;
+  background:transparent;
+  color:#dfe8f5;
+  font:500 12px Inter,'DM Sans',system-ui,sans-serif;
+  cursor:pointer;
+}
+#dashboard .legend-button::before {
+  content:'';
+  display:inline-block;
+  flex:0 0 10px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--color);
+}
+#dashboard .legend-button:hover,
+#dashboard .legend-button[aria-pressed=true] {
+  color:#ecff3b;
+  border-bottom-color:#ecff3b;
+  background:transparent;
+}
+#dashboard .legend-button[aria-pressed=true]::before {
+  box-shadow:0 0 0 2px #ecff3b;
+}
+#dashboard .band { cursor:pointer; }
+#dashboard .band:focus-visible { outline:none; stroke:#ecff3b; stroke-width:3px; }
+@media(prefers-reduced-motion:reduce) {
+  #dashboard .band { transition:none; }
+}
