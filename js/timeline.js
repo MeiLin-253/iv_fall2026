@@ -1,9 +1,9 @@
 export function timeline(ctx) {
   const { root, genres, colors, state, years, show, hide, render } = ctx;
   const w=1100,h=310,m={l:48,r:20,t:12,b:32};
-  const visible=state.yearRange?years.filter(d=>d.year>=state.yearRange[0]&&d.year<=state.yearRange[1]):years;
+  const visible=years;
   const first=visible[0].year,last=visible[visible.length-1].year;
-  const x=d3.scaleLinear().domain(first===last?[first-.5,last+.5]:[first,last]).range([m.l,w-m.r]);
+  const x=d3.scaleLinear().domain([first,last]).range([m.l,w-m.r]);
   const y=d3.scaleLinear().domain([0,1]).range([h-m.b,m.t]);
   const svg=root.selectAll('svg').data([0]).join('svg').attr('viewBox',`0 0 ${w} ${h}`).attr('aria-label',`Annual chart appearance share by genre, ${first} to ${last}`);
   const series=d3.stack().keys(genres)(visible);
@@ -32,7 +32,7 @@ export function timeline(ctx) {
     .attr('stroke-width',d=>d.key===state.timelineGenre?3:0)
     .attr('stroke-linejoin','round');
 
-  const ticks=first===last?[first]:state.yearRange?visible.filter(d=>d.year===first||d.year===last||d.year%2===0).map(d=>d.year):[1960,1970,1980,1990,2000,2010,2020];
+  const ticks=[1960,1970,1980,1990,2000,2010,2020];
   const xAxis=svg.selectAll('.axis-x').data([0]).join('g').attr('class','axis axis-x').attr('transform',`translate(0,${h-m.b})`);
   xAxis.transition().duration(600).call(d3.axisBottom(x).tickValues(ticks).tickFormat(d3.format('d')).tickSizeOuter(0));
   const yAxis=svg.selectAll('.axis-y').data([0]).join('g').attr('class','axis axis-y').attr('transform',`translate(${m.l},0)`);
@@ -47,5 +47,8 @@ export function timeline(ctx) {
     state.yearRange=[start,end];state.decade=Math.floor(((start+end)/2)/10)*10;state.timelineFocus=true;render();
   });
   const brushGroup=svg.selectAll('.brush').data([0]).join('g').attr('class','brush').call(brush);
+  brushGroup.selectAll('.selection').attr('fill','#ecff3b').attr('fill-opacity',.28).attr('stroke','#d6ee27').attr('stroke-width',2);
+  brushGroup.selectAll('.handle').attr('fill','#ecff3b').attr('stroke','#111').attr('stroke-width',1.5);
   brushGroup.call(brush.move,state.yearRange?[x(state.yearRange[0]),x(state.yearRange[1])]:null);
+  brushGroup.selectAll('.selection').attr('fill','#ecff3b').attr('fill-opacity',.28).attr('stroke','#d6ee27').attr('stroke-width',2);
 }
