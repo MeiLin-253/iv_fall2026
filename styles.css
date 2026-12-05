@@ -666,3 +666,48 @@ body { background:#0b1322; color:#f4f1e8; }
 @media(prefers-reduced-motion:reduce) {
   #dashboard .band { transition:none; }
 }
+
+/* Era range selection and story card. */
+#dashboard .brush .selection {
+  fill:#ecff3b;
+  fill-opacity:.15;
+  stroke:#ecff3b;
+  stroke-width:2;
+}
+#dashboard .brush .handle { fill:#ecff3b; stroke:#0b1322; stroke-width:1; }
+#dashboard .brush .overlay { cursor:crosshair; }
+#dashboard .era-story {
+  margin:18px 0 2px;
+  padding:22px 25px;
+  border-left:3px solid #ecff3b;
+  background:rgba(236,255,59,.045);
+}
+#dashboard .era-story #era-heading {
+  margin:0 0 8px;
+  color:#ecff3b;
+  font-size:12px;
+  letter-spacing:.12em;
+}
+#dashboard .era-story #era-copy {
+  max-width:960px;
+  margin:0;
+  color:#e8edf7;
+  font-size:15px;
+  line-height:1.65;
+}
+#dashboard .era-story #era-coverage { margin:10px 0 0; color:#aebbd0; }
+#dashboard #chapter-profile {
+  display:block;
+  border-left:0;
+  border-top:1px solid rgba(220,229,245,.16);
+  padding:30px;
+}
+#dashboard #chapter-profile .section-head { margin-bottom:12px; }
+#dashboard #chapter-profile .chart svg { max-width:1000px; }
+#dashboard #chapter-profile #reset-profile {
+  margin-top:8px;
+}
+@media(max-width:800px) {
+  #dashboard .era-story { padding:17px; }
+  #dashboard #chapter-profile { padding:20px; }
+}
