@@ -516,3 +516,10 @@ body { background:#080d16; color:#e8eef8; }
 @media(prefers-reduced-motion:reduce) {
   .cover-content { animation:none; }
 }
+
+/* Restrained teal, blue, and violet word-cloud palette. */
+.cover .genre-cloud .genre-tag:nth-child(5n+1) { color:#70d6cf!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n+2) { color:#9edfea!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n+3) { color:#83aaff!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n+4) { color:#b3a6ff!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n) { color:#66b9df!important; }
