@@ -50,15 +50,9 @@ export function timeline(ctx) {
       .attr('stroke',d=>focus!==null&&d.decade===focus?'#ecff3b':'none')
       .attr('stroke-width',d=>focus!==null&&d.decade===focus?2:0);
     // The partial 2020 tail is outside the decade story and stays muted when a decade is focused.
-    let tail=decadeLayer.selectAll('.partial-tail').data(focus===null?[]:[0]).join('rect').attr('class','partial-tail')
+    decadeLayer.selectAll('.partial-tail').data(focus===null?[]:[0]).join('rect').attr('class','partial-tail')
       .attr('x',x(2019.5)).attr('y',m.t).attr('width',x(2020)-x(2019.5)).attr('height',h-m.t-m.b)
       .attr('fill','#9aa5b4').attr('fill-opacity',.48).style('pointer-events','none');
-    decadeLayer.node().appendChild(tail.node());
-  }
-  function yearOfPointer(event){
-    const px=d3.pointer(event,svg.node())[0];
-    const year=Math.max(first,Math.min(last,Math.round(x.invert(px))));
-    return decadeRanges.find(d=>year>=d.start&&year<=d.end)?.decade??null;
   }
   // Keep overlays aligned with the stacked areas and axes on every responsive render.
   const ticks=[1960,1970,1980,1990,2000,2010,2020];
