@@ -13,7 +13,7 @@ cover.addEventListener('click', enterStory);
   const root = d3.select('#timeline');
   try {
     const [annual, artists, profiles] = await Promise.all(['chart_summary.json','dashboard_artists.json','dashboard_features.json'].map(f => d3.json(`data/${f}`)));
-    const colors = d3.scaleOrdinal(genres, ['#63d2c4','#579fe8','#8078e8','#a68be0','#79c5dc','#678fc4','#8d81d2','#66aeba','#a2b5d1']);
+    const colors = d3.scaleOrdinal(genres, ['#46d7c6','#4fa3ff','#8c7cff','#5bc8e8','#b49bff','#378cdb','#74e7d5','#6571e8','#a8d3ff']);
     const state = createState();
     const decadeSelect = d3.select('#decade').selectAll('option').data(decades).join('option').attr('value',d=>d).text(d=>`${d}s${d===1950||d===2020?' · partial':''}`);
     const genreSelect = d3.select('#genre');
@@ -31,18 +31,6 @@ cover.addEventListener('click', enterStory);
     const fmt=d3.format(',');
     const years=d3.range(1958,2021).map(year=>{const o={year}; genres.forEach(g=>o[g]=0); annual.filter(r=>r.chart_year===year).forEach(r=>o[r.genre_family]=r.chart_share);return o;});
     function render(){document.querySelector('#layout-description').textContent='Each rectangle is an artist credit. Area shows weekly chart appearances; color indicates genre. Select an artist to compare its genre.';const panel=document.querySelector('#profile-panel');panel.hidden=!state.genre;document.querySelector('#artist-stage').classList.toggle('has-selection',Boolean(state.genre));nav.attr('aria-pressed',d=>String(state.timelineFocus&&d===state.decade));d3.select('[data-period="all"]').attr('aria-pressed',String(!state.timelineFocus));d3.select('#timeline-range').text(state.timelineFocus ? `${state.decade===2020 ? "2020" : `${Math.max(1958,state.decade)}–${Math.min(2020,state.decade+9)}`}${state.decade===1950||state.decade===2020?' · partial decade':''}` : '1958–2020 · All years');d3.select('#decade').property('value',state.decade);genreSelect.property('value',state.genre||'');d3.select('#selection').text(`${state.decade}s${state.decade===1950||state.decade===2020?' · partial':''} / ${state.genre||'All genres'}`);const ctx={root,annual,artists,profiles,genres,colors,state,years,show,hide,fmt,render};timeline(ctx);treemap(ctx);profile(ctx);}render();
-    initStoryMotion();
   } catch(e) { root.append('p').text('Could not load the dashboard data. Serve this folder with a local web server and check your connection to D3.');console.error(e); }
 })();
 
-function initStoryMotion(){
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&!e.target.classList.contains('is-visible')){e.target.classList.add('is-visible');if(!reduced)animateDots(e.target);}}},{threshold:.2});
-  document.querySelectorAll('.story-chapter').forEach(el=>observer.observe(el));
-}
-function animateDots(section){
-  const overlay=document.createElement('div');overlay.className='story-dots';overlay.setAttribute('aria-hidden','true');section.appendChild(overlay);
-  const palette=['#63d2c4','#579fe8','#8078e8','#a68be0','#79c5dc','#678fc4'];
-  for(let i=0;i<42;i++){const dot=document.createElement('i');const angle=i*2.399;const radius=150+(i%8)*35;dot.style.setProperty('--dx',`${Math.cos(angle)*radius}px`);dot.style.setProperty('--dy',`${Math.sin(angle)*radius}px`);dot.style.setProperty('--delay',`${(i%12)*28}ms`);dot.style.background=palette[i%palette.length];overlay.appendChild(dot);}
-  overlay.addEventListener('animationend',e=>{if(e.target===overlay)overlay.remove();},{once:true});
-}
