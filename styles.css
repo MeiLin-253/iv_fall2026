@@ -793,3 +793,27 @@ body { background:#0b1322; color:#f4f1e8; }
     transform:none;
   }
 }
+
+
+/* Show the five-feature chart beside the treemap only after a singer is selected. */
+#dashboard #chapter-artists .artist-stage.has-selection {
+  grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr);
+  align-items:start;
+}
+#dashboard #chapter-artists .profile-panel {
+  min-width:0;
+  margin:0;
+  padding:24px;
+  border:1px solid rgba(238,255,59,.18);
+  border-radius:16px;
+  background:rgba(11,19,34,.72);
+  animation:profile-in .7s var(--ease-editorial) both;
+}
+#dashboard #chapter-artists .profile-panel[hidden] { display:none!important; }
+#dashboard #chapter-artists .profile-panel .section-head { margin-bottom:12px; }
+#dashboard #chapter-artists .profile-panel h2 { font-size:clamp(24px,2.5vw,34px); }
+#dashboard #chapter-artists .profile-panel #profile svg { width:100%; max-width:none; }
+@media(max-width:900px) {
+  #dashboard #chapter-artists .artist-stage.has-selection { grid-template-columns:1fr; }
+  #dashboard #chapter-artists .profile-panel { padding:20px; }
+}
