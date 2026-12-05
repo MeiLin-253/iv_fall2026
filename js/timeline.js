@@ -23,7 +23,7 @@ export function timeline(ctx) {
     .attr('class','decade-hit')
     .attr('x',d=>x(Math.max(first,d.start-(d.decade===1950?0:.5))))
     .attr('y',m.t)
-    .attr('width',d=>Math.max(2,x(Math.min(last,d.end+.5))-x(Math.max(first,d.start-(d.decade===1950?0:.5))))
+    .attr('width',d=>Math.max(2,x(Math.min(last,d.end+.5))-x(Math.max(first,d.start-(d.decade===1950?0:.5)))))
     .attr('height',h-m.t-m.b)
     .attr('role','button').attr('tabindex',0)
     .attr('aria-label',d=>`Preview ${d.decade}s; click to select the decade`)
