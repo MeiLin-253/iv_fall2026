@@ -191,3 +191,30 @@ main{max-width:1270px;padding:100px 5vw 70px}.cover{background:#080e0c;min-heigh
     opacity: .58;
   }
 }
+
+/* Keep the glass panel heading independent from the decorative genre word cloud rules. */
+.cover .genre-cloud.glass .genre-cloud-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.cover .genre-cloud.glass .genre-cloud-head span {
+  position: static;
+  display: inline;
+  width: auto;
+  height: auto;
+  inset: auto;
+  font: 600 9px/1.35 Inter, 'DM Sans', system-ui, sans-serif;
+  letter-spacing: .14em;
+  color: rgba(255,255,255,.66) !important;
+  white-space: nowrap;
+  opacity: 1;
+  transform: none;
+}
+.cover .genre-cloud.glass .genre-cloud-head span:last-child {
+  color: rgba(255,255,255,.42) !important;
+  text-align: right;
+}
