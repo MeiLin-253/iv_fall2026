@@ -27,7 +27,7 @@ export function timeline(ctx) {
     .on('mouseleave',hide)
     .on('keydown',(event,d)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();state.timelineGenre=state.timelineGenre===d.key?null:d.key;render();}});
   bands.transition().duration(600).attr('d',pathFor)
-    .attr('opacity',d=>state.timelineGenre&&d.key!==state.timelineGenre?.12:1)
+    .attr('opacity',d=>state.timelineGenre && d.key !== state.timelineGenre ? 0.12 : 1)
     .attr('stroke',d=>d.key===state.timelineGenre?'#ecff3b':'none')
     .attr('stroke-width',d=>d.key===state.timelineGenre?3:0)
     .attr('stroke-linejoin','round');
