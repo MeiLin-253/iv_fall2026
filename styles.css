@@ -315,3 +315,23 @@ main{max-width:1270px;padding:100px 5vw 70px}.cover{background:#080e0c;min-heigh
 .cover .genre-tags .genre-tag:nth-child(25) { left: 66%; }
 .cover .genre-tags .genre-tag:nth-child(31) { left: 66%; }
 .cover .genre-tags .genre-tag:nth-child(32) { left: 69%; }
+
+/* Word cloud labels are sized and placed from full-dataset tag frequencies by js/wordcloud.js. */
+.cover .genre-cloud.glass .genre-tags { position: absolute; inset: 0; display: block; }
+.cover .genre-cloud.glass .genre-tags .genre-tag {
+  box-sizing: border-box;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  white-space: nowrap;
+  line-height: 1.2;
+  text-shadow: 0 1px 18px rgba(3,8,16,.3);
+  cursor: default;
+}
+.cover .genre-cloud.glass .genre-tags .genre-tag:hover {
+  border: 0;
+  background: transparent;
+}
