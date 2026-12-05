@@ -218,3 +218,88 @@ main{max-width:1270px;padding:100px 5vw 70px}.cover{background:#080e0c;min-heigh
   color: rgba(255,255,255,.42) !important;
   text-align: right;
 }
+
+/* Cover: tighten the vertical rhythm and return genre labels to a loose word cloud. */
+.cover-content { padding: 18px 0; }
+.cover .genre-cloud.glass {
+  width: min(42vw, 610px);
+  height: min(68vh, 620px);
+  min-height: 430px;
+  padding: 0;
+  display: block;
+  border-radius: 28px;
+  background: rgba(255,255,255,.035);
+}
+.cover .genre-cloud-head,
+.cover .genre-cloud-foot { display: none; }
+.cover .genre-tags {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.cover .genre-cloud .genre-tag {
+  position: absolute;
+  display: block;
+  padding: 0;
+  width: max-content;
+  max-width: 46%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  white-space: normal;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-shadow: 0 1px 18px rgba(3,8,16,.28);
+}
+.cover .genre-cloud .genre-tag:hover {
+  background: transparent;
+  border: 0;
+  transform: scale(1.06);
+}
+.cover .genre-tags .genre-tag:nth-child(1) { top: 9%; left: 10%; font-size: clamp(21px,2.25vw,34px); color:#d7f5e9!important; }
+.cover .genre-tags .genre-tag:nth-child(2) { top: 18%; left: 44%; font-size: clamp(16px,1.55vw,23px); color:#d4e9ff!important; }
+.cover .genre-tags .genre-tag:nth-child(3) { top: 29%; left: 5%; font-size: clamp(17px,1.8vw,26px); color:#b8f0e3!important; }
+.cover .genre-tags .genre-tag:nth-child(4) { top: 35%; left: 52%; font-size: clamp(15px,1.5vw,22px); color:#e5dcff!important; }
+.cover .genre-tags .genre-tag:nth-child(5) { top: 43%; left: 19%; font-size: clamp(25px,2.7vw,40px); color:#f4f5ff!important; }
+.cover .genre-tags .genre-tag:nth-child(6) { top: 54%; left: 58%; font-size: clamp(15px,1.5vw,22px); color:#bce7ff!important; }
+.cover .genre-tags .genre-tag:nth-child(7) { top: 66%; left: 9%; font-size: clamp(20px,2.1vw,31px); color:#c8f1dc!important; }
+.cover .genre-tags .genre-tag:nth-child(8) { top: 76%; left: 49%; font-size: clamp(15px,1.5vw,22px); color:#ded8ff!important; }
+.cover .genre-tags .genre-tag:nth-child(9) { top: 11%; left: 63%; font-size: clamp(13px,1.3vw,19px); color:#c4e3ff!important; }
+.cover .genre-tags .genre-tag:nth-child(10) { top: 24%; left: 26%; font-size: clamp(14px,1.45vw,21px); color:#e3eaff!important; }
+.cover .genre-tags .genre-tag:nth-child(11) { top: 31%; left: 69%; font-size: clamp(13px,1.35vw,20px); color:#c2f2e8!important; }
+.cover .genre-tags .genre-tag:nth-child(12) { top: 48%; left: 5%; font-size: clamp(13px,1.35vw,20px); color:#dbd9ff!important; }
+.cover .genre-tags .genre-tag:nth-child(13) { top: 59%; left: 34%; font-size: clamp(16px,1.65vw,24px); color:#e7edff!important; }
+.cover .genre-tags .genre-tag:nth-child(14) { top: 68%; left: 68%; font-size: clamp(14px,1.35vw,20px); color:#b3e7f2!important; }
+.cover .genre-tags .genre-tag:nth-child(15) { top: 84%; left: 17%; font-size: clamp(15px,1.55vw,23px); color:#d8f3e7!important; }
+.cover .genre-tags .genre-tag:nth-child(16) { top: 86%; left: 57%; font-size: clamp(14px,1.4vw,21px); color:#d9d5ff!important; }
+.cover .genre-tags .genre-tag:nth-child(n+17) { opacity:.74; font-weight:400; }
+.cover .genre-tags .genre-tag:nth-child(17) { top: 4%; left: 34%; font-size:15px; }
+.cover .genre-tags .genre-tag:nth-child(18) { top: 14%; left: 25%; font-size:14px; }
+.cover .genre-tags .genre-tag:nth-child(19) { top: 21%; left: 75%; font-size:14px; }
+.cover .genre-tags .genre-tag:nth-child(20) { top: 39%; left: 4%; font-size:15px; }
+.cover .genre-tags .genre-tag:nth-child(21) { top: 40%; left: 70%; font-size:14px; }
+.cover .genre-tags .genre-tag:nth-child(22) { top: 51%; left: 39%; font-size:15px; }
+.cover .genre-tags .genre-tag:nth-child(23) { top: 58%; left: 76%; font-size:14px; }
+.cover .genre-tags .genre-tag:nth-child(24) { top: 72%; left: 27%; font-size:15px; }
+.cover .genre-tags .genre-tag:nth-child(25) { top: 79%; left: 75%; font-size:14px; }
+.cover .genre-tags .genre-tag:nth-child(26) { top: 93%; left: 39%; font-size:14px; }
+.cover .genre-tags .genre-tag:nth-child(27) { top: 3%; left: 78%; font-size:13px; }
+.cover .genre-tags .genre-tag:nth-child(28) { top: 30%; left: 48%; font-size:13px; }
+.cover .genre-tags .genre-tag:nth-child(29) { top: 63%; left: 2%; font-size:13px; }
+.cover .genre-tags .genre-tag:nth-child(30) { top: 82%; left: 3%; font-size:14px; }
+.cover .genre-tags .genre-tag:nth-child(31) { top: 91%; left: 73%; font-size:13px; }
+.cover .genre-tags .genre-tag:nth-child(32) { top: 47%; left: 78%; font-size:13px; }
+.cover .genre-tags .genre-tag:nth-child(33) { top: 24%; left: 4%; font-size:13px; }
+@media (max-width: 800px) {
+  .cover-content { padding: 12px 0; }
+  .cover .genre-cloud.glass {
+    height: 390px;
+    min-height: 390px;
+    width: 100%;
+    margin: 4px 0 16px;
+  }
+  .cover .genre-cloud .genre-tag { max-width: 48%; }
+}
