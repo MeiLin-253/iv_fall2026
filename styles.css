@@ -610,3 +610,20 @@ body { background:#0b1322; color:#f4f1e8; }
 #dashboard .axis path,#dashboard .axis line { stroke:rgba(220,229,245,.22); }
 
 .cover::before { opacity:.34; }
+
+/* Make timeline selection and reset controls easy to spot. */
+#dashboard .band { cursor:pointer; transition:opacity .18s ease, stroke .18s ease; }
+#dashboard .band:focus-visible { outline:none; stroke:#ecff3b; stroke-width:3px; }
+#dashboard .timeline-reset {
+  flex:0 0 auto;
+  margin:0 0 0 auto;
+  padding:9px 16px;
+  border:1px solid rgba(236,255,59,.72);
+  border-radius:999px;
+  background:transparent;
+  color:#ecff3b;
+  font:600 12px Inter,'DM Sans',system-ui,sans-serif;
+}
+#dashboard .timeline-reset:hover,
+#dashboard .timeline-reset:focus-visible { background:#ecff3b; color:#11172a; }
+@media(max-width:800px) { #dashboard .timeline-reset { margin-left:4px; } }
