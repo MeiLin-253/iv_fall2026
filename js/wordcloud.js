@@ -7,7 +7,7 @@ if (container && cloud) {
   const verticalLabels = new Set(["rock", "pop", "soul", "rap", "funk", "disco", "r&b", "trap", "folk", "lounge"]);
   const words = [...cloud.querySelectorAll(".genre-tag")].map((el) => {
     const label = el.textContent.trim();
-    return { el, count: Number(el.dataset.count) || 1, label, vertical: verticalLabels.has(label) };
+    return { el, count: Number(el.dataset.count) || 1, label, vertical: verticalLabels.has(label), color: colorForGenre(label) };
   }).sort((a, b) => b.count - a.count);
 
   const taggedSongs = 25346;
@@ -67,7 +67,7 @@ if (container && cloud) {
           break;
         }
         placed.push(position);
-        word.el.style.position = "absolute";
+        word.el.style.setProperty("--tag-color", word.color);\n        word.el.style.position = "absolute";
         word.el.style.display = "block";
         const centerX = (position.left + position.right) / 2;
         const centerY = (position.top + position.bottom) / 2;
