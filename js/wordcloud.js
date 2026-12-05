@@ -5,6 +5,21 @@ if (container && cloud) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
   const verticalLabels = new Set(["rock", "pop", "soul", "rap", "funk", "disco", "r&b", "trap", "folk", "lounge"]);
+  const familyColors = {
+    "Rock": "#ecff3b", "R&B/Soul": "#ff795e", "Country": "#f2b764",
+    "Pop": "#81adff", "Electronic/Dance": "#a385ec", "Hip-Hop/Rap": "#5dc8c2",
+    "Latin": "#efce66", "Other": "#dd8daa", "Unknown": "#afbdd1"
+  };
+  function colorForGenre(label) {
+    const tag = label.toLowerCase();
+    if (tag.includes("hip hop") || tag.includes("hip-hop") || tag.includes("rap") || tag === "trap") return familyColors["Hip-Hop/Rap"];
+    if (tag.includes("r&b") || tag.includes("rhythm and blues") || tag.includes("soul") || tag.includes("motown") || tag.includes("funk") || tag.includes("quiet storm") || tag.includes("new jack swing")) return familyColors["R&B/Soul"];
+    if (tag.includes("country")) return familyColors.Country;
+    if (tag.includes("disco") || tag.includes("dance") || tag.includes("new wave")) return familyColors["Electronic/Dance"];
+    if (tag.includes("rock") || tag === "merseybeat") return familyColors.Rock;
+    if (tag.includes("pop")) return familyColors.Pop;
+    return familyColors.Other;
+  }
   const words = [...cloud.querySelectorAll(".genre-tag")].map((el) => {
     const label = el.textContent.trim();
     return { el, count: Number(el.dataset.count) || 1, label, vertical: verticalLabels.has(label), color: colorForGenre(label) };
@@ -67,7 +82,8 @@ if (container && cloud) {
           break;
         }
         placed.push(position);
-        word.el.style.setProperty("--tag-color", word.color);\n        word.el.style.position = "absolute";
+        word.el.style.setProperty("--tag-color", word.color);\n        word.el.style.setProperty("--tag-color", word.color);
+        word.el.style.position = "absolute";
         word.el.style.display = "block";
         const centerX = (position.left + position.right) / 2;
         const centerY = (position.top + position.bottom) / 2;
