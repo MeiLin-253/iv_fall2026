@@ -1,13 +1,7 @@
 import { timeline } from './timeline.js';
 import { treemap } from './treemap.js';
 import { profile } from './profile.js';
-import { createState, decades, genres } from './state.js';
-const cover = document.querySelector('#cover');
-const dashboard = document.querySelector('#dashboard');
-function enterStory() {
-  dashboard.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-}
-cover.addEventListener('click', enterStory);
+import { createState, genres } from './state.js';
 async function loadArtistFeatures(){const encoded=await d3.text('data/dashboard_artist_features.json.gz.b64');const bytes=Uint8Array.from(atob(encoded.trim()),c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(stream).text());}
 const eraStories={
   1950:{heading:'1950s · The beginning of the Hot 100',copy:'The Billboard Hot 100 began in August 1958, at a moment when rock and roll, pop, rhythm and blues, and country were reshaping American popular music. Explore the chart’s first years and the artists who helped define its early sound.',coverage:'Coverage: August 1958–1959'},
