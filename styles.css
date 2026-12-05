@@ -608,3 +608,5 @@ body { background:#0b1322; color:#f4f1e8; }
 #dashboard svg text { fill:#f0ecdf; }
 #dashboard .axis text { fill:#abb5c7; }
 #dashboard .axis path,#dashboard .axis line { stroke:rgba(220,229,245,.22); }
+
+.cover::before { opacity:.34; }
