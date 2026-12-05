@@ -26,8 +26,9 @@ if (container && cloud) {
     const placed = [];
     let shrink = 1;
 
-    for (let attempt = 0; attempt < 8; attempt += 1) {
+    for (let attempt = 0; attempt < 12; attempt += 1) {
       placed.length = 0;
+      words.forEach((word) => { word.el.style.visibility = "hidden"; });
       let failed = false;
 
       for (const word of words) {
@@ -41,9 +42,9 @@ if (container && cloud) {
         const maxRadius = Math.hypot(width, height) / 2;
         let position = null;
 
-        for (let step = 0; step < 18000; step += 1) {
-          const angle = step * 0.19;
-          const radius = 1.35 * Math.sqrt(step);
+        for (let step = 0; step < 50000; step += 1) {
+          const angle = step * 0.17;
+          const radius = 2 * Math.sqrt(step);
           if (radius > maxRadius) break;
           const centerX = width / 2 + Math.cos(angle) * radius;
           const centerY = height / 2 + Math.sin(angle) * radius;
@@ -82,6 +83,7 @@ if (container && cloud) {
         word.el.style.lineHeight = "1.2";
         word.el.style.transform = word.vertical ? "rotate(-90deg)" : "none";
         word.el.style.transformOrigin = "center center";
+        word.el.style.visibility = "visible";
 
         const share = (word.count / taggedSongs * 100).toFixed(1);
         word.el.title = `${word.label}: ${word.count.toLocaleString()} of ${taggedSongs.toLocaleString()} tagged songs (${share}%). Songs can have multiple genre tags.`;
@@ -89,7 +91,7 @@ if (container && cloud) {
       }
 
       if (!failed) break;
-      shrink *= 0.9;
+      shrink *= 0.88;
     }
   }
 
