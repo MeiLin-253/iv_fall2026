@@ -725,3 +725,6 @@ body { background:#0b1322; color:#f4f1e8; }
 .decade-hit:focus,.decade-hit:focus-visible{outline:none;stroke:#ecff3b!important;stroke-width:2px}
 
 .cover-enter{text-decoration:none;cursor:pointer}
+
+/* Carry the treemap genre palette into the cover word cloud. */
+.cover .genre-cloud .genre-tag{color:var(--tag-color,#fff)!important}
