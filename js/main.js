@@ -13,7 +13,7 @@ cover.addEventListener('click', enterStory);
   const root = d3.select('#timeline');
   try {
     const [annual, artists, profiles] = await Promise.all(['chart_summary.json','dashboard_artists.json','dashboard_features.json'].map(f => d3.json(`data/${f}`)));
-    const colors = d3.scaleOrdinal(genres, ['#657f68','#d68d68','#ddbc78','#e0aab1','#86acac','#a3787d','#aa8d58','#aab0a2','#d9ddd5']);
+    const colors = d3.scaleOrdinal(genres, ['#65d9c4','#ff806a','#ffbf45','#83aaff','#c891ff','#a7d965','#ff9fbb','#ffa45c','#6dd3e8']);
     const state = createState();
     const decadeSelect = d3.select('#decade').selectAll('option').data(decades).join('option').attr('value',d=>d).text(d=>`${d}s${d===1950||d===2020?' · partial':''}`);
     const genreSelect = d3.select('#genre');
