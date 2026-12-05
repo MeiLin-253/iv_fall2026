@@ -303,3 +303,15 @@ main{max-width:1270px;padding:100px 5vw 70px}.cover{background:#080e0c;min-heigh
   }
   .cover .genre-cloud .genre-tag { max-width: 48%; }
 }
+
+/* Supersede the earlier header layout rule so the word cloud is label-only. */
+.cover .genre-cloud.glass .genre-cloud-head,
+.cover .genre-cloud.glass .genre-cloud-foot { display: none !important; }
+.cover .genre-tags .genre-tag:nth-child(11) { left: 61%; }
+.cover .genre-tags .genre-tag:nth-child(14) { left: 51%; }
+.cover .genre-tags .genre-tag:nth-child(19) { left: 69%; }
+.cover .genre-tags .genre-tag:nth-child(21) { left: 62%; }
+.cover .genre-tags .genre-tag:nth-child(23) { left: 66%; }
+.cover .genre-tags .genre-tag:nth-child(25) { left: 66%; }
+.cover .genre-tags .genre-tag:nth-child(31) { left: 66%; }
+.cover .genre-tags .genre-tag:nth-child(32) { left: 69%; }
