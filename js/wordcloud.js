@@ -1,4 +1,4 @@
-const container = document.querySelector(".cover .genre-cloud.glass");
+const container = document.querySelector(".cover .genre-cloud");
 const cloud = container?.querySelector(".genre-tags");
 
 if (container && cloud) {
