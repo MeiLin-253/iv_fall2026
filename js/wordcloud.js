@@ -48,9 +48,9 @@ if (container && cloud) {
 
       for (const word of words) {
         const size = (13 + 64 * Math.pow(word.count / maxCount, 0.75)) * sizeScale * shrink;
-        context.font = `600 ${size}px Inter, "DM Sans", sans-serif`;
+        context.font = `600 ${size}px monospace`;
         const measured = context.measureText(word.label);
-        const boxWidth = measured.width + 2;
+        const boxWidth = measured.width + size * 0.12 * word.label.length + 2;
         const boxHeight = size * 1.08;
         const visualWidth = word.vertical ? boxHeight : boxWidth;
         const visualHeight = word.vertical ? boxWidth : boxHeight;

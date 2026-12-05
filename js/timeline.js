@@ -10,9 +10,9 @@ export function timeline(ctx) {
   const plot=svg.selectAll('.plot').data([0]).join('g').attr('class','plot');
   const bands=plot.selectAll('.band').data(series,d=>d.key).join('path')
     .attr('class','band').attr('d',area).attr('fill',d=>colors(d.key))
-    .attr('opacity',d=>state.timelineGenre&&d.key!==state.timelineGenre?.18:1)
-    .attr('stroke',d=>d.key===state.timelineGenre?'#ecff3b':'none')
-    .attr('stroke-width',d=>d.key===state.timelineGenre?2:0);
+    .attr('opacity',d=>state.timelineGenres.length&&!state.timelineGenres.includes(d.key)?.18:1)
+    .attr('stroke',d=>state.timelineGenres.includes(d.key)?'#fff':'none')
+    .attr('stroke-width',d=>state.timelineGenres.includes(d.key)?2:0);
 
   const decadeRanges=Array.from({length:7},(_,i)=>{
     const decade=1950+i*10;

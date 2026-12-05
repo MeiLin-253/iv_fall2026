@@ -1,6 +1,6 @@
 export function treemap(ctx) {
       const { root, annual, artists, profiles, genres, colors, state, years, show, hide, fmt, render } = ctx;
-      const w=650,h=400, subset=artists.filter(d=>d.decade===state.decade); const byGenre=d3.groups(subset,d=>d.genre).map(([name,rows])=>({name,children:rows.map(r=>({name:r.artist,genre:name,value:r.count}))}));
+      const w=650,h=state.artist?510:400, subset=artists.filter(d=>d.decade===state.decade); const byGenre=d3.groups(subset,d=>d.genre).map(([name,rows])=>({name,children:rows.map(r=>({name:r.artist,genre:name,value:r.count}))}));
       const hierarchy=d3.hierarchy({children:byGenre}).sum(d=>d.value||0).sort((a,b)=>b.value-a.value);d3.treemap().size([w,h]).paddingOuter(2).paddingTop(20).paddingInner(1).round(true)(hierarchy);
       const svg=d3.select('#treemap').selectAll('svg').data([0]).join('svg').attr('viewBox',`0 0 ${w} ${h}`).attr('aria-label','Treemap of genres and artist chart appearances');svg.selectAll('*').remove();
       const groups=svg.selectAll('g.genre').data(hierarchy.children).join('g').attr('class','genre');groups.append('rect').attr('x',d=>d.x0).attr('y',d=>d.y0).attr('width',d=>d.x1-d.x0).attr('height',d=>d.y1-d.y0).attr('fill',d=>colors(d.data.name)).attr('opacity',.4).attr('stroke',d=>d.data.name===state.genre?'#202b27':'white').attr('stroke-width',d=>d.data.name===state.genre?3:1).on('click',(event,d)=>{state.genre=d.data.name;state.artist=null;ctx.render();});

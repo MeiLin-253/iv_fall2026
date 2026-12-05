@@ -1,13 +1,37 @@
-import { timeline } from './timeline.js';
+import { timeline } from './timeline.js?v=multi';
+import { genreTrend } from './genre_trend.js?v=multi';
 import { treemap } from './treemap.js';
 import { profile } from './profile.js';
-import { createState, genres } from './state.js';
+import { createState, genres } from './state.js?v=multi';
 const cover = document.querySelector('#cover');
 const dashboard = document.querySelector('#dashboard');
+const numbersSection = document.querySelector('#project-numbers');
 function enterStory() {
-  dashboard.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  numbersSection.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
-cover.addEventListener('click', enterStory);
+document.querySelector('#enter-story').addEventListener('click', enterStory);
+const counters = [...document.querySelectorAll('#project-numbers .odometer')];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function animateNumbers() {
+  if (reduceMotion.matches) return;
+  const duration = 1500;
+  let start;
+  function frame(now) {
+    if (start === undefined) start = now;
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    counters.forEach(el => { el.textContent = Math.round(Number(el.dataset.count) * eased).toLocaleString('en-US'); });
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); animateNumbers(); }
+  }, { threshold: .15 });
+  observer.observe(numbersSection);
+}
+
 async function loadArtistFeatures(){const encoded=await d3.text('data/dashboard_artist_features.json.gz.b64');const bytes=Uint8Array.from(atob(encoded.trim()),c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(stream).text());}
 const eraStories={
   1950:{heading:'1950s · The beginning of the Hot 100',copy:'The Billboard Hot 100 began in August 1958, at a moment when rock and roll, pop, rhythm and blues, and country were reshaping American popular music. Explore the chart’s first years and the artists who helped define its early sound.',coverage:'Coverage: August 1958–1959'},
@@ -25,9 +49,14 @@ const eraStories={
     const [annual, artists, profiles, artistFeatures] = await Promise.all(['chart_summary.json','dashboard_artists.json','dashboard_features.json'].map(f => d3.json(`data/${f}`)).concat([loadArtistFeatures()]));
     const colors = d3.scaleOrdinal(genres, ['#ecff3b','#ff795e','#f2b764','#81adff','#a385ec','#5dc8c2','#efce66','#dd8daa','#afbdd1']);
     const state = createState();
-    d3.select('#legend').selectAll('button').data(genres).join('button').attr('type','button').attr('class','legend-button').style('--color',d=>colors(d)).text(d=>d).on('click',(event,d)=>{state.timelineGenre=state.timelineGenre===d?null:d;render();});
-    d3.select('#reset-timeline').on('click',()=>{state.yearRange=null;state.timelineGenre=null;state.timelineFocus=false;state.hoverDecade=null;state.decade=1980;state.genre=null;state.artist=null;render();});
-    d3.select('#reset-profile').on('click',()=>{state.artist=null;state.genre=null;render();});
+    const buttons=d3.select('#legend').selectAll('button').data(genres).join('button').attr('type','button').attr('class','legend-button chip').style('--color',d=>colors(d)).on('click',(event,d)=>{state.timelineGenres=state.timelineGenres.includes(d)?state.timelineGenres.filter(g=>g!==d):[...state.timelineGenres,d];render();});
+    buttons.append('span').attr('class','chip-label').text(d=>d);
+    buttons.append('span').attr('class','chip-remove').attr('aria-hidden','true').text('×');
+    let toastTimer;
+    function toast(message){const el=document.querySelector('#action-toast');clearTimeout(toastTimer);el.textContent=message;el.classList.add('show');toastTimer=setTimeout(()=>el.classList.remove('show'),2200);}
+    d3.select('#close-genre-detail').on('click',()=>{state.timelineGenres=[];render();toast('Genres cleared');});
+    d3.select('#reset-timeline').on('click',()=>{state.yearRange=null;state.timelineGenres=[];state.timelineFocus=false;state.hoverDecade=null;state.decade=1980;state.genre=null;state.artist=null;render();toast('Timeline reset');});
+    d3.select('#reset-profile').on('click',()=>{state.artist=null;state.genre=null;render();toast('Singer selection reset');});
     const tooltip=d3.select('#tooltip');
     function show(event, content){tooltip.style('display','block').style('left',`${Math.min(event.clientX+12,innerWidth-260)}px`).style('top',`${event.clientY+12}px`).text(content);}
     function hide(){tooltip.style('display','none');}
@@ -35,7 +64,7 @@ const eraStories={
     const years=d3.range(1958,2021).map(year=>{const o={year}; genres.forEach(g=>o[g]=0); annual.filter(r=>r.chart_year===year).forEach(r=>o[r.genre_family]=r.chart_share);return o;});
     function render(){
       document.querySelector('#layout-description').textContent='Each rectangle is an artist credit. Area shows weekly chart appearances; color indicates genre. Select a singer to highlight it and compare its five audio features below.';
-      d3.select('#legend').selectAll('.legend-button').attr('aria-pressed',d=>String(state.timelineGenre===d));
+      d3.select('#legend').selectAll('.legend-button').attr('aria-pressed',d=>String(state.timelineGenres.includes(d))).classed('on',d=>state.timelineGenres.includes(d));
       d3.select('#artist-stage').classed('has-selection',Boolean(state.artist));
       d3.select('#chapter-profile').property('hidden',!state.artist);
       d3.select('#reset-profile').property('hidden',!state.artist);
@@ -47,7 +76,7 @@ const eraStories={
       d3.select('#era-copy').text(story?.copy||'Hover over a decade to preview it, then click to keep that decade selected.');
       d3.select('#era-coverage').text(story?.coverage||'');
       const ctx={root,annual,artists,profiles,artistFeatures,genres,colors,state,years,show,hide,fmt,render};
-      timeline(ctx);treemap(ctx);profile(ctx);
+      timeline(ctx);genreTrend(ctx);treemap(ctx);profile(ctx);
     }render();
   } catch(e) { root.append('p').text('Could not load the dashboard data. Serve this folder with a local web server and check your connection to D3.');console.error(e); }
 })();

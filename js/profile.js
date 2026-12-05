@@ -1,6 +1,6 @@
 export function profile(ctx) {
   const { profiles, artistFeatures, state, colors } = ctx;
-  const w=850,h=390,m={l:150,r:76,t:48,b:44};
+  const w=560,h=390,m={l:130,r:58,t:48,b:44};
   const features=['danceability','energy','speechiness','acousticness','valence'];
   const x=d3.scaleLinear().domain([0,100]).range([m.l,w-m.r]);
   const y=d3.scalePoint().domain(features).range([m.t+20,h-m.b]).padding(.5);
@@ -17,7 +17,7 @@ export function profile(ctx) {
     .attr('stroke','rgba(220,229,245,.2)').attr('stroke-dasharray','2 5');
   plot.selectAll('.feature').data(features).join('text')
     .attr('x',m.l-16).attr('y',d=>y(d)+4).attr('text-anchor','end')
-    .style('font-size','13px').text(d=>d[0].toUpperCase()+d.slice(1));
+    .style('font-size','16px').style('font-weight',600).text(d=>d[0].toUpperCase()+d.slice(1));
   if(era?.means){
     plot.selectAll('.era-dot').data(features).join('circle')
       .attr('cx',d=>x(era.means[d])).attr('cy',d=>y(d)).attr('r',6)
@@ -35,7 +35,7 @@ export function profile(ctx) {
       .append('title').text(d=>`${state.artist} · ${d}: ${singer.means[d].toFixed(1)}`);
     plot.selectAll('.value').data(features).join('text')
       .attr('x',d=>Math.min(w-44,x(singer.means[d])+13)).attr('y',d=>y(d)-9)
-      .attr('fill',singerColor).style('font-size','12px').style('font-weight',700)
+      .attr('fill',singerColor).style('font-size','15px').style('font-weight',700)
       .text(d=>singer.means[d].toFixed(1));
   }
   svg.append('g').attr('class','axis').attr('transform',`translate(0,${h-m.b+8})`)
