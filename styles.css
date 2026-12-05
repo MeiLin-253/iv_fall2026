@@ -523,3 +523,20 @@ body { background:#080d16; color:#e8eef8; }
 .cover .genre-cloud .genre-tag:nth-child(5n+3) { color:#83aaff!important; }
 .cover .genre-cloud .genre-tag:nth-child(5n+4) { color:#b3a6ff!important; }
 .cover .genre-cloud .genre-tag:nth-child(5n) { color:#66b9df!important; }
+
+/* Polished live-music palette: midnight ink with electric aqua, blue, and violet. */
+:root { --ink:#eaf2ff; --muted:#a8bad2; --paper:#090d16; --line:rgba(183,207,245,.18); --accent:#4fa3ff; }
+.cover { background:#090d16; }
+.cover::before { background:radial-gradient(ellipse at 38% 42%,rgba(24,145,158,.46),rgba(45,78,162,.24) 48%,transparent 75%); }
+.cover::after { background:radial-gradient(ellipse,rgba(111,79,190,.23),transparent 70%); }
+.cover-kicker,#dashboard .eyebrow,#dashboard .number { color:#46d7c6; }
+.cover h1 em,#dashboard .dashboard-intro h2 em { color:#a39aff; }
+.cover .genre-cloud .genre-tag:nth-child(5n+1) { color:#46d7c6!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n+2) { color:#4fa3ff!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n+3) { color:#a39aff!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n+4) { color:#7dcfff!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n) { color:#78e3dc!important; }
+#dashboard .period-button[aria-pressed=true],
+#dashboard .layout-switch button[aria-pressed=true] { background:#46d7c6; color:#07111c; }
+#dashboard a { color:#65d7ff; }
+.story-dots { display:none!important; }
