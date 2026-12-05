@@ -82,7 +82,7 @@ if (container && cloud) {
           break;
         }
         placed.push(position);
-        word.el.style.setProperty("--tag-color", word.color);\n        word.el.style.setProperty("--tag-color", word.color);
+        word.el.style.setProperty("--tag-color", word.color);
         word.el.style.position = "absolute";
         word.el.style.display = "block";
         const centerX = (position.left + position.right) / 2;
