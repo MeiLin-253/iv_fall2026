@@ -728,3 +728,7 @@ body { background:#0b1322; color:#f4f1e8; }
 
 /* Carry the treemap genre palette into the cover word cloud. */
 .cover .genre-cloud .genre-tag{color:var(--tag-color,#fff)!important}
+
+/* Use exact treemap family colors without blending them into the cover background. */
+#cover .genre-cloud{mix-blend-mode:normal}
+#cover .genre-cloud .genre-tags .genre-tag{color:var(--tag-color,#fff)!important}
