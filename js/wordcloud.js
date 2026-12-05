@@ -4,11 +4,11 @@ const cloud = container?.querySelector(".genre-tags");
 if (container && cloud) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
-  const words = [...cloud.querySelectorAll(".genre-tag")].map((el) => ({
-    el,
-    count: Number(el.dataset.count) || 1,
-    label: el.textContent.trim()
-  })).sort((a, b) => b.count - a.count);
+  const verticalLabels = new Set(["rock", "pop", "soul", "rap", "funk", "disco", "r&b", "trap", "folk", "lounge"]);
+  const words = [...cloud.querySelectorAll(".genre-tag")].map((el) => {
+    const label = el.textContent.trim();
+    return { el, count: Number(el.dataset.count) || 1, label, vertical: verticalLabels.has(label) };
+  }).sort((a, b) => b.count - a.count);
 
   const taggedSongs = 25346;
   const overlaps = (a, b) =>
@@ -36,6 +36,8 @@ if (container && cloud) {
         const measured = context.measureText(word.label);
         const boxWidth = measured.width + 4;
         const boxHeight = size * 1.2;
+        const visualWidth = word.vertical ? boxHeight : boxWidth;
+        const visualHeight = word.vertical ? boxWidth : boxHeight;
         const maxRadius = Math.hypot(width, height) / 2;
         let position = null;
 
@@ -46,10 +48,10 @@ if (container && cloud) {
           const centerX = width / 2 + Math.cos(angle) * radius;
           const centerY = height / 2 + Math.sin(angle) * radius;
           const candidate = {
-            left: centerX - boxWidth / 2,
-            right: centerX + boxWidth / 2,
-            top: centerY - boxHeight / 2,
-            bottom: centerY + boxHeight / 2
+            left: centerX - visualWidth / 2,
+            right: centerX + visualWidth / 2,
+            top: centerY - visualHeight / 2,
+            bottom: centerY + visualHeight / 2
           };
           if (candidate.left < 4 || candidate.right > width - 4 ||
               candidate.top < 4 || candidate.bottom > height - 4) continue;
@@ -66,8 +68,10 @@ if (container && cloud) {
         placed.push(position);
         word.el.style.position = "absolute";
         word.el.style.display = "block";
-        word.el.style.left = `${position.left}px`;
-        word.el.style.top = `${position.top}px`;
+        const centerX = (position.left + position.right) / 2;
+        const centerY = (position.top + position.bottom) / 2;
+        word.el.style.left = `${centerX - boxWidth / 2}px`;
+        word.el.style.top = `${centerY - boxHeight / 2}px`;
         word.el.style.width = "max-content";
         word.el.style.maxWidth = "none";
         word.el.style.padding = "0";
@@ -76,7 +80,8 @@ if (container && cloud) {
         word.el.style.whiteSpace = "nowrap";
         word.el.style.fontSize = `${size}px`;
         word.el.style.lineHeight = "1.2";
-        word.el.style.transform = "none";
+        word.el.style.transform = word.vertical ? "rotate(-90deg)" : "none";
+        word.el.style.transformOrigin = "center center";
 
         const share = (word.count / taggedSongs * 100).toFixed(1);
         word.el.title = `${word.label}: ${word.count.toLocaleString()} of ${taggedSongs.toLocaleString()} tagged songs (${share}%). Songs can have multiple genre tags.`;
