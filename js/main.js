@@ -36,6 +36,8 @@ const eraStories={
     function render(){
       document.querySelector('#layout-description').textContent='Each rectangle is an artist credit. Area shows weekly chart appearances; color indicates genre. Select a singer to highlight it and compare its five audio features below.';
       d3.select('#legend').selectAll('.legend-button').attr('aria-pressed',d=>String(state.timelineGenre===d));
+      d3.select('#artist-stage').classed('has-selection',Boolean(state.artist));
+      d3.select('#chapter-profile').property('hidden',!state.artist);
       d3.select('#reset-profile').property('hidden',!state.artist);
       const range=state.yearRange;
       const rangeLabel=range ? (range[0]===range[1]?String(range[0]):`${range[0]}–${range[1]}`) : '1958–2020 · All years';
