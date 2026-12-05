@@ -15,8 +15,12 @@ export function timeline(ctx) {
     .attr('d', d => first === last
       ? `M${m.l},${y(d[0][0])}H${w-m.r}V${y(d[0][1])}H${m.l}Z`
       : area(d))
-    .attr('fill', d => colors(d.key)).attr('opacity', d => state.genre && d.key !== state.genre ? .35 : 1)
-    .attr('stroke', d => d.key === state.genre ? '#26322d' : 'none').attr('stroke-width', 2)
+    .attr('fill', d => colors(d.key))
+    .attr('opacity', d => state.genre && d.key !== state.genre ? .16 : 1)
+    .attr('stroke', d => d.key === state.genre ? '#ecff3b' : 'none')
+    .attr('stroke-width', d => d.key === state.genre ? 3 : 0)
+    .attr('stroke-linejoin', 'round')
+    .style('pointer-events', 'visiblePainted')
     .attr('tabindex', 0).attr('role', 'button')
     .attr('aria-label', d => `${d.key}: select genre; click a year to select its decade`)
     .on('click', (event, d) => {
@@ -30,6 +34,8 @@ export function timeline(ctx) {
       const year = first === last ? first : Math.max(first, Math.min(last, Math.round(x.invert(d3.pointer(event, svg.node())[0]))));
       show(event, `${year} · ${d.key}: ${d3.format('.1%')(years[year - 1958][d.key])} of appearances`);
     }).on('mouseleave', hide)
+    .on('focus', function(event, d) { d3.select(this).attr('stroke', '#ecff3b').attr('stroke-width', 3); })
+    .on('blur', function(event, d) { d3.select(this).attr('stroke', d.key === state.genre ? '#ecff3b' : 'none').attr('stroke-width', d.key === state.genre ? 3 : 0); })
     .on('keydown', (event, d) => {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); state.genre = d.key; render(); }
     });
