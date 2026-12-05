@@ -721,3 +721,5 @@ body { background:#0b1322; color:#f4f1e8; }
 .brush .handle{fill:#ecff3b;stroke:#111;stroke-width:1.5}
 .cell.selected{filter:drop-shadow(0 0 7px rgba(236,255,59,.8))}
 @media(max-width:800px){.timeline-nav{justify-content:flex-end}}
+
+.decade-hit:focus,.decade-hit:focus-visible{outline:none;stroke:#ecff3b!important;stroke-width:2px}
