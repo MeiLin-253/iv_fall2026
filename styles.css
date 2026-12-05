@@ -540,3 +540,21 @@ body { background:#080d16; color:#e8eef8; }
 #dashboard .layout-switch button[aria-pressed=true] { background:#46d7c6; color:#07111c; }
 #dashboard a { color:#65d7ff; }
 .story-dots { display:none!important; }
+
+/* Midnight-stage palette: electric blue and violet with a restrained magenta accent. */
+:root { --ink:#eef1ff; --muted:#aab1cb; --paper:#090b18; --line:rgba(190,198,244,.17); --accent:#69b8ff; }
+body { background:#090b18; color:#eef1ff; }
+.cover { background:#090b18; }
+.cover::before { background:radial-gradient(ellipse at 34% 38%,rgba(33,119,210,.42),rgba(74,57,158,.21) 48%,transparent 76%); }
+.cover::after { background:radial-gradient(ellipse at 60% 48%,rgba(179,55,151,.17),rgba(82,62,158,.12) 42%,transparent 74%); }
+.cover-kicker,#dashboard .eyebrow,#dashboard .number { color:#68d4ed; }
+.cover h1 em { color:#b6a5ff; }
+#dashboard .dashboard-intro h2 em { color:#f17acb; }
+.cover .genre-cloud .genre-tag:nth-child(5n+1) { color:#68d4ed!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n+2) { color:#59a4ff!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n+3) { color:#a38aff!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n+4) { color:#e58be0!important; }
+.cover .genre-cloud .genre-tag:nth-child(5n) { color:#90c7ff!important; }
+#dashboard .period-button[aria-pressed=true],
+#dashboard .layout-switch button[aria-pressed=true] { background:#59a4ff; color:#080d19; }
+#dashboard a { color:#68d4ed; }
