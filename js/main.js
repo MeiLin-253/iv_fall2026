@@ -21,6 +21,7 @@ cover.addEventListener('click', enterStory);
     d3.select('#legend').selectAll('span').data(genres).join('span').style('--color',d=>colors(d)).text(d=>d);
     const nav = d3.select('#decade-nav').selectAll('button').data(decades).join('button').attr('type','button').attr('class','period-button').attr('data-period',d=>d).text(d=>`${d}s`).on('click',(event,d)=>{state.decade=d;state.timelineFocus=true;render();});
     d3.select('[data-period="all"]').on('click',()=>{state.timelineFocus=false;render();});
+    d3.select('#reset-timeline').on('click',()=>{state.decade=1980;state.genre=null;state.timelineFocus=false;render();});
     d3.select('#decade').on('change',function(){state.decade=+this.value;state.timelineFocus=true;render();});
     genreSelect.on('change',function(){state.genre=this.value||null;render();});
     d3.select('#reset').on('click',()=>{state.genre=null;render();});
