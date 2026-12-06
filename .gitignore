@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+raw/
+data/*
+!data/chart_summary.json
+!data/dashboard_artists.json
+!data/dashboard_features.json
+!data/data_quality_report.md
