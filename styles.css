@@ -1107,3 +1107,25 @@ body {
   #dashboard #chapter-artists .artist-visual #treemap { flex:initial; }
   #dashboard #chapter-artists .profile-panel #profile svg { height:auto; min-height:0; }
 }
+
+
+/* Lock the paired artist charts to one shared row height on desktop. */
+@media(min-width:901px) {
+  #dashboard #chapter-artists .artist-stage.has-selection {
+    height:min(72vh,760px);
+    min-height:620px;
+    align-items:stretch;
+    grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr);
+  }
+  #dashboard #chapter-artists .artist-visual,
+  #dashboard #chapter-artists .profile-panel { height:100%; min-height:0; }
+  #dashboard #chapter-artists .artist-visual { display:flex; flex-direction:column; }
+  #dashboard #chapter-artists .artist-visual #treemap { flex:1; min-height:0; display:flex; }
+  #dashboard #chapter-artists .artist-visual #treemap svg { width:100%; height:100%; }
+  #dashboard #chapter-artists .profile-panel { display:flex; flex-direction:column; }
+  #dashboard #chapter-artists .profile-panel #profile { flex:1; min-height:0; display:flex; }
+  #dashboard #chapter-artists .profile-panel #profile svg { width:100%; height:100%; min-height:0; }
+}
+@media(max-width:900px) {
+  #dashboard #chapter-artists .artist-stage.has-selection { height:auto; min-height:0; }
+}
