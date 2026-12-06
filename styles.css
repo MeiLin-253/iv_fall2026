@@ -1337,3 +1337,15 @@ body {
   #dashboard #chapter-artists .artist-visual .section-head { align-items:stretch; }
   #dashboard .artist-search { width:100%; min-width:0; flex:1 1 auto; align-self:stretch; }
 }
+
+/* Give the unselected treemap an intrinsic SVG height in Safari. */
+#dashboard #chapter-artists .artist-stage:not(.has-selection) .artist-visual #treemap {
+  flex:none;
+  display:block;
+  width:100%;
+}
+#dashboard #chapter-artists .artist-stage:not(.has-selection) .artist-visual #treemap svg {
+  display:block;
+  width:100%;
+  height:auto;
+}
