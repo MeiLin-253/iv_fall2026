@@ -1221,3 +1221,19 @@ body {
   #dashboard #chapter-artists .profile-panel #profile svg { height:auto; }
   #dashboard #chapter-artists .profile-panel { padding:20px; }
 }
+
+
+/* Give the treemap the larger share of the two-card layout. */
+@media(min-width:901px) {
+  #dashboard #chapter-artists .artist-stage.has-selection {
+    grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr)!important;
+  }
+  #dashboard #chapter-artists .artist-stage.has-selection .artist-visual,
+  #dashboard #chapter-artists .artist-stage.has-selection .profile-panel { min-width:0; }
+  #dashboard #chapter-artists .artist-stage.has-selection .artist-visual #treemap {
+    width:100%; max-width:none; align-self:stretch;
+  }
+  #dashboard #chapter-artists .artist-stage.has-selection .artist-visual #treemap svg {
+    display:block; width:100%!important; max-width:none!important;
+  }
+}
