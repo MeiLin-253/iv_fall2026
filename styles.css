@@ -1088,3 +1088,22 @@ body {
 .numbers-note { margin:30px 0 0; color:rgba(255,255,255,.78); font-size:12px; line-height:1.6; }
 .numbers-note a { color:#fff; }
 @media(max-width:800px) { .numbers-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .genre-numbers { grid-template-columns:1fr; gap:15px; } .genre-numbers-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+
+/* Keep the artist map and singer profile aligned as peer panels, with no delayed grid animation. */
+#dashboard #chapter-artists .artist-stage { align-items:stretch; transition:none!important; }
+#dashboard #chapter-artists .artist-stage.has-selection { grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr); }
+#dashboard #chapter-artists .artist-visual,
+#dashboard #chapter-artists .profile-panel { height:100%; min-height:0; }
+#dashboard #chapter-artists .artist-visual { display:flex; flex-direction:column; }
+#dashboard #chapter-artists .artist-visual #treemap { flex:1; }
+#dashboard #chapter-artists .profile-panel { display:flex; flex-direction:column; animation:none!important; }
+#dashboard #chapter-artists .profile-panel #profile { flex:1; min-height:0; }
+#dashboard #chapter-artists .profile-panel #profile svg { width:100%; height:100%; min-height:400px; }
+@media(max-width:900px) {
+  #dashboard #chapter-artists .artist-stage.has-selection { grid-template-columns:1fr; }
+  #dashboard #chapter-artists .artist-visual,
+  #dashboard #chapter-artists .profile-panel { height:auto; }
+  #dashboard #chapter-artists .artist-visual #treemap { flex:initial; }
+  #dashboard #chapter-artists .profile-panel #profile svg { height:auto; min-height:0; }
+}
