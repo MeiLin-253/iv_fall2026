@@ -1,3 +1,5 @@
+> Note: The tables below document the original single-label priority method. The dashboard instead splits each song’s weight equally among all matching genre families. See genre_weighting_summary.json for the new totals.
+
 # 1958–2020 data quality report
 
 Sources: [TidyTuesday Billboard and audio files](https://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-09-14). Study scope 1958-08-02 to 2020-12-26; 325,695 chart rows, 3,257 observed weeks, 29,154 source song IDs, 9,952 performer credits. The first year is incomplete: Hot 100 begins in August 1958. Source song IDs concatenate song and artist and may conflate recordings; performer credits remain unsplit.

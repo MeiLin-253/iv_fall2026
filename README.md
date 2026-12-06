@@ -2,7 +2,9 @@
 
 Static datasets and a D3 dashboard for the genre timeline, genre → performer treemap, and audio feature profile. The repository inputs `Hot Stuff.csv.gz` and `audio_features.csv` correspond to [TidyTuesday, 2021-09-14](https://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-09-14); historical source attribution and use terms should be checked before publishing.
 
-Run `pip install -r requirements.txt` followed by `python prepare_data.py`. Genre keyword priority is editable in `genre_mapping.json` and should be reviewed: artist Spotify tags can map to more than one family, priority affects the result (for example a dance-pop label may fall under Electronic/Dance), and classifications should not be treated as definitive genre facts. See `data/ambiguous_genres.csv` and `data/data_quality_report.md`.
+The dashboard uses equal weights for all genre families matched by a song's existing Spotify artist-associated tags. For example, a song matching Pop and Rock contributes 0.5 to each. These are weighted estimates, not verified song-level labels. The keyword rules are in `genre_mapping.json`; missing or conflicting tags remain Unknown. See `data/genre_weighting_summary.json` and `data/data_quality_report.md`.
+
+To rebuild all dashboard data, run `pip install -r requirements.txt`, `python prepare_data.py`, `python build_dashboard_data.py`, and finally `python reweight_genres.py`. The first two scripts retain the original single-label priority method for their intermediate outputs; the last script replaces the timeline and treemap summaries with the equal-weight version. If the source data changes, update the displayed genre totals in `index.html` using the generated weighting summary.
 
 ## Files
 

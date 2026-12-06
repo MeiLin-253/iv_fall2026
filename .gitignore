@@ -8,3 +8,4 @@ data/*
 !data/dashboard_artists.json
 !data/dashboard_features.json
 !data/data_quality_report.md
+!data/genre_weighting_summary.json

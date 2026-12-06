@@ -1,0 +1,27 @@
+{
+  "method": "equal weight per matching family, per weekly appearance and per unique song",
+  "song_equivalents": {
+    "Other": 2366.0,
+    "R&B/Soul": 3675.9,
+    "Rock": 6305.0,
+    "Pop": 6610.5,
+    "Country": 1923.0,
+    "Unknown": 4071.0,
+    "Electronic/Dance": 1800.4,
+    "Hip-Hop/Rap": 2255.3,
+    "Latin": 146.8
+  },
+  "weekly_equivalents": {
+    "Other": 22588.0,
+    "R&B/Soul": 37350.12,
+    "Rock": 75399.87,
+    "Pop": 75317.2,
+    "Country": 24842.92,
+    "Unknown": 36946.0,
+    "Electronic/Dance": 25802.12,
+    "Hip-Hop/Rap": 25822.45,
+    "Latin": 1626.33
+  },
+  "total_songs": 29154,
+  "total_weekly_appearances": 325695
+}

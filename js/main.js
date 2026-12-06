@@ -20,7 +20,7 @@ function animateNumbers() {
     if (start === undefined) start = now;
     const t = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - t, 3);
-    counters.forEach(el => { el.textContent = Math.round(Number(el.dataset.count) * eased).toLocaleString('en-US'); });
+    counters.forEach(el => { el.textContent = (Number(el.dataset.count) * eased).toLocaleString('en-US', { minimumFractionDigits: el.dataset.count.includes('.') ? 1 : 0, maximumFractionDigits: el.dataset.count.includes('.') ? 1 : 0 }); });
     if (t < 1) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -60,7 +60,7 @@ const eraStories={
     const tooltip=d3.select('#tooltip');
     function show(event, content){tooltip.style('display','block').style('left',`${Math.min(event.clientX+12,innerWidth-260)}px`).style('top',`${event.clientY+12}px`).text(content);}
     function hide(){tooltip.style('display','none');}
-    const fmt=d3.format(',');
+    const fmt=d3.format(',.1f');
     const years=d3.range(1958,2021).map(year=>{const o={year}; genres.forEach(g=>o[g]=0); annual.filter(r=>r.chart_year===year).forEach(r=>o[r.genre_family]=r.chart_share);return o;});
     let artistSearchQuery='';
     let searchResults=[];
@@ -92,14 +92,14 @@ const eraStories={
       );
       items.attr('aria-selected','false').on('click',(event,d)=>chooseSearchResult(d));
       items.select('strong').text(d=>d.artist);
-      items.select('span').text(d=>`${fmt(d.total)} appearances · ${d.match.decade}s`);
+      items.select('span').text(d=>`${fmt(d.total)} weighted appearances · ${d.match.decade}s`);
       box.selectAll('.artist-search-empty').data(query&&!searchResults.length?[0]:[]).join('p').attr('class','artist-search-empty').text('No artists found');
     }
     d3.select('#artist-search-input').on('input',function(){artistSearchQuery=this.value;drawArtistSearch();})
       .on('keydown',(event)=>{if(event.key==='Enter'&&searchResults.length){event.preventDefault();chooseSearchResult(searchResults[0]);}else if(event.key==='Escape'){artistSearchQuery='';d3.select('#artist-search-input').property('value','');drawArtistSearch();}});
     drawArtistSearch();
     function render(){
-      document.querySelector('#layout-description').textContent='Each rectangle is an artist credit. Area shows weekly chart appearances; color indicates genre. Select a singer to highlight it and compare its five audio features below.';
+      document.querySelector('#layout-description').textContent='Each rectangle is an artist credit. Area shows weighted weekly appearances, divided equally among matching genre families. Select a singer to compare audio features.';
       d3.select('#legend').selectAll('.legend-button').attr('aria-pressed',d=>String(state.timelineGenres.includes(d))).classed('on',d=>state.timelineGenres.includes(d));
       d3.select('#artist-stage').classed('has-selection',Boolean(state.artist));
       drawArtistSearch();
