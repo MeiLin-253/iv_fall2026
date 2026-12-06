@@ -1237,3 +1237,103 @@ body {
     display:block; width:100%!important; max-width:none!important;
   }
 }
+
+/* Artist card: keep the treemap proportion natural, with enough height to read it. */
+@media (min-width:901px) {
+  #dashboard #chapter-artists .artist-stage.has-selection {
+    height:clamp(680px,82vh,840px);
+    min-height:680px;
+  }
+}
+#dashboard #chapter-artists .artist-visual .section-head {
+  align-items:center;
+}
+#dashboard #chapter-artists .artist-visual .section-head > div:first-child {
+  flex:1 1 auto;
+  min-width:0;
+}
+#dashboard .artist-search {
+  position:relative;
+  z-index:5;
+  flex:0 0 min(280px,34%);
+  min-width:220px;
+  align-self:center;
+}
+#dashboard .artist-search label {
+  display:block;
+  margin:0 0 8px;
+  color:rgba(255,255,255,.74);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+}
+#dashboard #artist-search-input {
+  width:100%;
+  margin:0;
+  padding:12px 14px;
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:999px;
+  outline:none;
+  background:rgba(15,21,37,.38);
+  color:#fff;
+  font:500 14px Inter,'DM Sans',system-ui,sans-serif;
+}
+#dashboard #artist-search-input::placeholder { color:rgba(255,255,255,.58); }
+#dashboard #artist-search-input:focus {
+  border-color:#ecff3b;
+  box-shadow:0 0 0 3px rgba(236,255,59,.15);
+}
+#dashboard #artist-search-results {
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  left:0;
+  max-height:280px;
+  overflow:auto;
+  padding:6px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:14px;
+  background:rgba(22,25,43,.97);
+  box-shadow:0 16px 38px rgba(5,10,24,.32);
+  backdrop-filter:blur(16px);
+}
+#dashboard #artist-search-results[hidden] { display:none!important; }
+#dashboard #artist-search-results button {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  width:100%;
+  margin:0;
+  padding:10px 11px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#fff;
+  text-align:left;
+  cursor:pointer;
+}
+#dashboard #artist-search-results button:hover,
+#dashboard #artist-search-results button:focus-visible {
+  outline:none;
+  background:rgba(236,255,59,.14);
+}
+#dashboard #artist-search-results button strong { font-size:13px; font-weight:600; }
+#dashboard #artist-search-results button span {
+  color:rgba(255,255,255,.62);
+  font-size:10px;
+  white-space:nowrap;
+}
+#dashboard #artist-search-results .artist-search-empty {
+  margin:0;
+  padding:12px;
+  color:rgba(255,255,255,.7);
+  font-size:12px;
+}
+@media(max-width:900px) {
+  #dashboard .artist-search { flex-basis:260px; }
+}
+@media(max-width:800px) {
+  #dashboard #chapter-artists .artist-visual .section-head { align-items:stretch; }
+  #dashboard .artist-search { width:100%; min-width:0; flex:1 1 auto; align-self:stretch; }
+}
