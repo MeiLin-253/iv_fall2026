@@ -1026,8 +1026,11 @@ body {
   color:#fff;
   border:1px solid rgba(255,255,255,.35);
   border-radius:10px;
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  left:0;
+  top:0;
+  will-change:transform;
 }
 .toast {
   position:fixed; z-index:100; left:50%; top:50%; pointer-events:none;
@@ -1054,13 +1057,18 @@ body {
 #dashboard #chapter-timeline .timeline-actions #reset-timeline:focus-visible {
   background:#ecff3b; border-color:#ecff3b; color:#11172a;
 }
-/* A small lift keeps the visual encoding and selection intact. */
+/* Keep hover feedback local to the cell under the pointer. */
+#dashboard #treemap .genre > rect { stroke:white; stroke-width:1; }
+#dashboard #treemap .genre.selected-genre > rect { stroke:#202b27; stroke-width:3; }
+#dashboard #treemap .cell > rect { opacity:.9; stroke:none; stroke-width:0; }
+#dashboard #treemap svg.has-genre:not(.has-artist) .genre:not(.selected-genre) .cell > rect { opacity:.45; }
+#dashboard #treemap svg.has-artist .cell > rect { opacity:.04; }
+#dashboard #treemap svg.has-artist .cell.selected > rect { opacity:1; stroke:#ecff3b; stroke-width:3; }
 #dashboard #treemap .cell {
-  transform-box:fill-box; transform-origin:center;
-  transition:transform .28s cubic-bezier(.34,1.56,.64,1),opacity .25s ease,filter .25s ease;
+  transition:none;
 }
-#dashboard #treemap svg:has(.cell:hover) .cell:not(:hover) { opacity:.4; }
-#dashboard #treemap .cell:hover { transform:scale(1.04); filter:brightness(1.18); opacity:1; }
+#dashboard #treemap .cell:hover { opacity:1; }
+#dashboard #treemap .cell:hover > rect { stroke:#fff; stroke-width:2px; }
 @media(prefers-reduced-motion:reduce) {
   #dashboard #treemap .cell, #dashboard #chapter-timeline .timeline-actions #reset-timeline { transition:none; }
   #dashboard #treemap .cell:hover { transform:none; }
