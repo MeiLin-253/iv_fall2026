@@ -33,14 +33,15 @@ if ('IntersectionObserver' in window) {
 }
 
 async function loadArtistFeatures(){const encoded=await d3.text('data/dashboard_artist_features.json.gz.b64');const bytes=Uint8Array.from(atob(encoded.trim()),c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(stream).text());}
+const eraPrompt='Explore how each genre changes over time, or compare the paths of several genres.';
 const eraStories={
-  1950:{heading:'1950s · The beginning of the Hot 100',copy:'The Billboard Hot 100 began in August 1958, at a moment when rock and roll, pop, rhythm and blues, and country were reshaping American popular music. Explore the chart’s first years and the artists who helped define its early sound.',coverage:'Coverage: August 1958–1959'},
-  1960:{heading:'1960s · A decade of musical change',copy:'The 1960s brought a rapidly changing musical landscape, from the British Invasion and Motown to folk rock and psychedelic sounds. Explore how these styles appear on the chart as the decade unfolds.',coverage:''},
-  1970:{heading:'1970s · A wider range of sounds',copy:'Rock, soul, country, and disco all contributed to the musical landscape of the 1970s. Explore how different genres shared the chart and which artists left the largest footprints.',coverage:''},
-  1980:{heading:'1980s · Pop in a new era',copy:'The 1980s are often remembered for music videos, synthesizers, and a more global pop culture. Explore the artists and genres behind the decade’s chart appearances, and compare their musical features.',coverage:''},
-  1990:{heading:'1990s · New voices on the chart',copy:'Hip-hop, contemporary R&B, alternative rock, and country helped shape the sound of the 1990s. Explore how genre representation changed throughout the decade and which artists contributed to those shifts.',coverage:''},
-  2000:{heading:'2000s · Pop, hip-hop, and crossover',copy:'The 2000s saw pop, hip-hop, R&B, and dance influences meet across an increasingly interconnected music landscape. Explore how these genres appear on the Hot 100 and how their audio profiles compare.',coverage:''},
-  2010:{heading:'2010s · Streaming and a changing sound',copy:'As streaming became a major way to discover music, charting songs drew from an increasingly varied mix of styles. Explore the decade’s genre patterns and compare the sound of a selected genre with the overall chart.',coverage:''}
+  1950:{heading:'1950s · The beginning of the Hot 100',copy:'The Billboard Hot 100 began in August 1958, bringing a variety of sounds together on one weekly chart. Pop and rock were prominent in these first years, although genre information is unavailable for many songs.',coverage:'Coverage: August 1958–1959'},
+  1960:{heading:'1960s · A broader mix of sounds',copy:'Motown, the British Invasion, folk rock, and psychedelic music were part of a diverse musical landscape in the 1960s. Compared with the chart’s first years, pop and R&B/soul made up larger shares, while rock remained prominent.',coverage:''},
+  1970:{heading:'1970s · Rock comes forward',copy:'Rock, soul, pop, country, and disco were all part of the musical landscape of the 1970s. Rock accounted for a larger share than in the 1960s, while R&B/soul remained a substantial part of the chart.',coverage:''},
+  1980:{heading:'1980s · Rock and a new visual era',copy:'Rock and pop were prominent in the 1980s, a decade also associated with synthesizers, music videos, and the rise of MTV. Rock’s share of the chart grew further compared with the 1970s.',coverage:''},
+  1990:{heading:'1990s · A changing mix of sounds',copy:'Alternative rock, pop, hip-hop, and contemporary R&B contributed to a varied musical landscape in the 1990s. Compared with the 1980s, rock made up a smaller share of the chart, while hip-hop and rap became more visible.',coverage:''},
+  2000:{heading:'2000s · Pop and crossover',copy:'Pop, rock, hip-hop, country, R&B, and dance music all contributed to the sounds of the 2000s, with collaborations crossing genre boundaries. Compared with the 1990s, pop, hip-hop/rap, and country each accounted for a larger share of the chart.',coverage:''},
+  2010:{heading:'2010s · Music in a streaming era',copy:'The 2010s brought together pop, hip-hop, electronic music, country, and rock as streaming became an increasingly important way to discover and play music. Compared with the 2000s, pop and hip-hop/rap made up larger shares of the chart, while rock’s share was smaller.',coverage:''}
 };
 
 (async function () {
@@ -128,7 +129,8 @@ const eraStories={
       d3.select('#timeline-range').text(range ? `${rangeLabel}${range[0]===1958&&range[1]===1959?' · partial period':''}` : rangeLabel);
       const story=range?eraStories[state.decade]:null;
       d3.select('#era-heading').text(story?.heading||'EXPLORE AN ERA');
-      d3.select('#era-copy').text(story?.copy||'Hover over a decade to preview it, then click to keep that decade selected.');
+      const eraCopy=d3.select('#era-copy').text(story?story.copy:'Hover over a decade to preview it, then click to keep that decade selected.');
+      if(story) eraCopy.append('em').attr('class','era-prompt').text(eraPrompt);
       d3.select('#era-coverage').text(story?.coverage||'');
       const ctx=context();
       timeline(ctx);genreTrend(ctx);treemap(ctx);profile(ctx);

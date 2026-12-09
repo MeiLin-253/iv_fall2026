@@ -689,6 +689,7 @@ body { background:#0b1322; color:#f4f1e8; }
   letter-spacing:.12em;
 }
 #dashboard .era-story #era-copy {
+  white-space:pre-line;
   max-width:960px;
   margin:0;
   color:#e8edf7;
@@ -696,6 +697,7 @@ body { background:#0b1322; color:#f4f1e8; }
   line-height:1.65;
 }
 #dashboard .era-story #era-coverage { margin:10px 0 0; color:#aebbd0; }
+#dashboard .era-story .era-prompt { display:block; margin-top:1.65em; font-size:14px; font-style:italic; }
 #dashboard #chapter-profile {
   display:block;
   border-left:0;
